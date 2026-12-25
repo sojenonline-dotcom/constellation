@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constellations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/letter.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/transitions.css">
+</head>
+<body>
+  <div id="starfield" aria-hidden="true"></div>
+
+      <section id="level-screen" class="screen" hidden></section>
+
+  <main>
+    <section id="title-screen" class="screen">
+      <svg class="sigil" viewBox="0 0 200 110" aria-hidden="true">
+        <polyline points="15,80 55,35 95,62 135,22"/>
+        <circle cx="15" cy="80" r="4"/>
+        <circle cx="55" cy="35" r="5"/>
+        <circle cx="95" cy="62" r="3"/>
+        <circle cx="135" cy="22" r="5"/>
+        <circle class="missing" cx="182" cy="66" r="7"/>
+      </svg>
+      <h1 id="game-title">Constellations</h1>
+      <p id="game-tagline">Loading your journey. If this stays here, open the page with Live Server.</p>
+      <button id="start-button" type="button" disabled>Begin the journey</button>
+    </section>
+
+        <section id="intro-screen" class="screen" hidden>
+      <h2 id="intro-heading" tabindex="-1"></h2>
+      <div id="intro-text"></div>
+      <button id="enter-button" type="button">Open the gate</button>
+    </section>
+
+    <section id="map-screen" class="screen" hidden>
+      <h2 tabindex="-1">Your star map</h2>
+      <p id="fragment-count"></p>
+      <ul id="level-list"></ul>
+      <p id="map-message" aria-live="polite"></p>
+      <button id="back-button" type="button">Return to the start</button>
+      <button id="reset-button" type="button">Erase progress</button>
+    </section>
+  </main>
+
+<div id="loader" aria-hidden="true">
+   <div class="orb"></div>
+   <div class="bar"></div>
+   <p>Preparing the night sky...</p>
+</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

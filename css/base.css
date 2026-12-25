@@ -1,0 +1,125 @@
+:root {
+  --navy: #101a3a;
+  --indigo: #2a2462;
+  --lavender: #a99bc8;
+  --gold: #e3c98f;
+  --ivory: #f7f1e3;
+  --blue: #8fa6c4;
+  --heading-font: "Cormorant Garamond", Georgia, serif;
+  --body-font: "Nunito Sans", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(170deg, var(--navy) 40%, var(--indigo)) fixed;
+  color: var(--ivory);
+  font-family: var(--body-font);
+  line-height: 1.7;
+}
+
+#starfield { position: fixed; inset: 0; pointer-events: none; }
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ivory);
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.screen {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+h1, h2 { font-family: var(--heading-font); font-weight: 600; line-height: 1.15; }
+h1 { font-size: clamp(2.6rem, 11vw, 5rem); }
+h2 { font-size: clamp(1.8rem, 7vw, 2.8rem); color: var(--gold); }
+
+#game-tagline { color: var(--lavender); max-width: 32rem; }
+#intro-text { max-width: 34rem; display: grid; gap: 1rem; }
+
+.sigil { width: min(70vw, 300px); }
+.sigil polyline { fill: none; stroke: var(--blue); stroke-width: 1; }
+.sigil circle { fill: var(--gold); }
+.sigil .missing {
+  fill: none;
+  stroke: var(--gold);
+  stroke-dasharray: 3 3;
+}
+
+button {
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ivory);
+  font: 600 1rem var(--body-font);
+  cursor: pointer;
+}
+button:hover { background: var(--gold); color: var(--navy); }
+button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+@keyframes twinkle { 50% { opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; }
+}
+
+#level-list { list-style: none; display: grid; gap: 0.75rem; width: min(100%, 26rem); }
+#level-list button { width: 100%; }
+#map-message { min-height: 1.7em; color: var(--gold); }
+
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: 34rem; }
+.dial { display: grid; justify-items: center; width: 7.5rem; border-radius: 1rem; padding: 0.75rem; }
+.moon { font-size: 2.5rem; }
+.level-message { min-height: 3.4em; max-width: 30rem; color: var(--gold); }
+
+.garden { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; width: min(100%, 24rem); }
+.tile { padding: 0; font-size: 1.5rem; border-radius: 0.6rem; border-color: var(--blue); }
+
+.maze { display: grid; gap: 2px; width: min(80vw, 20rem); margin: 0 auto 1rem; }
+.cell { aspect-ratio: 1; display: grid; place-items: center; background: var(--indigo); }
+.wall { background: var(--lavender); }
+
+.teaser {
+  margin-top: 0.35rem;
+  color: var(--lavender);
+  opacity: 0.6;
+  font: italic 500 0.95rem var(--heading-font);
+}
+
+#level-list { gap: 1.1rem; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; width: min(100%, 20rem); }
+.card { aspect-ratio: 3 / 4; padding: 0; border-radius: 0.75rem; font-size: 1.6rem; }
+.card.matched { opacity: 1; background: var(--indigo); }
+
+.sky { position: relative; width: min(90vw, 22rem); aspect-ratio: 1; }
+.sky svg { width: 100%; height: 100%; }
+.sky polyline { fill: none; stroke: var(--gold); stroke-width: 0.8; }
+.sky-star { position: absolute; transform: translate(-50%, -50%); width: 52px; height: 52px; padding: 0; font-size: 1.4rem; background: var(--navy); }
+.sky-star.lit { opacity: 1; box-shadow: 0 0 18px var(--gold); }
+.sky.complete polyline { stroke-width: 1.4; filter: drop-shadow(0 0 3px var(--gold)); }
+
+.riddle-input {
+  min-height: 48px;
+  width: min(100%, 18rem);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--ivory);
+  font: 1rem var(--body-font);
+}

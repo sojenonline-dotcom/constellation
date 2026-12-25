@@ -1,0 +1,100 @@
+{
+  "id": "celestial",
+  "title": "Constellations",
+  "tagline": "Every star has a story. Every journey leads somewhere.",
+  "recipientName": "Traveler",
+  "startLabel": "Begin the journey",
+  "continueLabel": "Continue the journey",
+  "introHeading": "An invitation for {name}",
+  "intro": [
+    "A constellation has disappeared from the sky.",
+    "Its fragments fell into places that only a patient explorer can find.",
+    "Will you help bring it home?"
+  ],
+  "levels": [
+        {
+      "id": "gate",
+      "name": "The Celestial Gate",
+      "teaser": "The moon holds the key.",
+      "puzzle": {
+        "instructions": "Look around, then tap each moon to change its phase.",
+        "objects": [
+          { "name": "Old lantern", "text": "First moon: a thin sliver that has just begun to grow." },
+          { "name": "Still fountain", "text": "Second moon: showing its whole face." },
+          { "name": "Carved stone", "text": "Third moon: half lit, and fading away." },
+          { "name": "Tiny flower", "text": "You found something that was meant to be discovered." }
+        ],
+        "answer": [1, 4, 6],
+        "wrongText": "The gate stays quiet. Read the clues once more.",
+        "successText": "The gate opens. You found the first fragment!"
+      }
+    },
+        {
+      "id": "garden",
+      "name": "The Garden of Falling Stars",
+      "teaser": "Something glows among the flowers.",
+      "puzzle": {
+        "searchText": "Find these hidden among the flowers:",
+        "targets": [
+          { "icon": "🔑", "text": "A small key, waiting for the right door." },
+          { "icon": "🐚", "text": "A shell, far from any sea." },
+          { "icon": "🪶", "text": "A feather, light as a kind word." },
+          { "icon": "⭐", "text": "Some stars are easier to notice than others." }
+        ],
+        "decoys": ["🌸", "🌿", "🍃", "🌼", "🌷", "🍄"],
+        "mazeText": "Guide the firefly to the lantern.",
+        "maze": ["S..#...", "##.#.#.", "...#.#.", ".###.#.", ".....#.", ".###.#.", "...#..G"],
+        "successText": "The lantern glows. You found the second fragment!"
+      }
+    },
+       {
+      "id": "observatory",
+      "name": "The Observatory",
+      "teaser": "The sky speaks in patterns.",
+      "puzzle": {
+        "steps": [
+          { "question": "What comes next?  🌑 🌓 🌕 🌗 🌑 …", "choices": ["🌕", "🌓", "🌘"], "answer": "🌓" },
+          { "question": "What comes next?  ⭐ 🌙 ⭐⭐ 🌙 ⭐⭐⭐ …", "choices": ["⭐", "☀️", "🌙"], "answer": "🌙" },
+          { "question": "I have cities but no houses, and rivers but no water. What am I?", "answers": ["map", "star map"] },
+          { "question": "The more of me there is, the less you see. What am I?", "answers": ["darkness", "dark"] }
+        ],
+        "correctText": "The telescope turns. Keep going.",
+        "wrongText": "The stars don't align yet. Try again.",
+        "successText": "The sky clears. You found the third fragment!"
+      }
+    },
+        {
+      "id": "archive",
+      "name": "The Archive of Unspoken Things",
+      "teaser": "Some books remember.",
+      "puzzle": {
+        "instructions": "Match every pair of pages.",
+        "symbols": ["🌙", "⭐", "🕯️", "🪶", "🗝️", "✉️"],
+        "choiceText": "Three books float toward you. Open one.",
+        "books": [
+          { "title": "The Quiet Book", "text": "Not everything important is said out loud." },
+          { "title": "The Ordinary Days", "text": "Funny how some little things can make an ordinary day memorable." },
+          { "title": "The Unwritten Page", "text": "Some stories are still waiting to begin." }
+        ],
+        "successText": "You found the fourth fragment!"
+      }
+    },
+        {
+      "id": "constellation",
+      "name": "The Constellation",
+      "teaser": "Bring every star home.",
+      "puzzle": {
+        "instructions": "Connect the stars in the order of your journey.",
+        "stars": [
+          { "name": "Moon star", "icon": "🌙", "x": 28, "y": 16, "text": "Where it all began." },
+          { "name": "Lantern star", "icon": "🏮", "x": 74, "y": 16, "text": "A light in the garden." },
+          { "name": "Telescope star", "icon": "🔭", "x": 70, "y": 58, "text": "A closer look." },
+          { "name": "Book star", "icon": "📖", "x": 50, "y": 84, "text": "Things left unspoken." },
+          { "name": "Last star", "icon": "✨", "x": 24, "y": 66, "text": "Home." }
+        ],
+        "wrongText": "The light fades. Start again from where your journey began.",
+        "successText": "The constellation is whole again. Something is waiting for you."
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+.celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+  background: #0b1426;
+  animation: veil-in 0.6s ease both;
+}
+.celebrate.leaving { opacity: 0; animation: veil-out 0.9s ease both; }
+.celebrate h2 { color: var(--gold); text-shadow: var(--glow); }
+.celebrate p { color: var(--ivory); font: italic 500 1.3rem var(--heading-font); }
+.celebrate-line {
+  width: 16rem;
+  height: 3px;
+  background: var(--gold);
+  box-shadow: var(--glow);
+  transform-origin: left;
+  animation: line-fill var(--hold) ease both;
+}
+
+.screen:not([hidden]) { animation: appear 0.8s ease backwards; }
+
+@keyframes veil-in { from { opacity: 0; } }
+@keyframes veil-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes line-fill { from { transform: scaleX(0); } }
+@keyframes appear { from { opacity: 0; filter: blur(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrate, .celebrate *, .screen { animation: none !important; }
+}

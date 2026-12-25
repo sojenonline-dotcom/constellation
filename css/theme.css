@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap");
+
+:root {
+  --navy: #0b1426;
+  --indigo: #1a2744;
+  --lavender: #9b8bb4;
+  --gold: #d4af77;
+  --ivory: #f5f0e6;
+  --blue: #6b8cae;
+  --body-font: "Inter", system-ui, sans-serif;
+  --glow: 0 0 12px rgba(212, 175, 119, 0.45);
+}
+
+body { background: radial-gradient(ellipse at center, #152238, var(--navy) 70%) fixed; }
+h1 { letter-spacing: 0.08em; text-shadow: var(--glow); }
+
+button {
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(212, 175, 119, 0.18), rgba(212, 175, 119, 0.05));
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+button:hover { background: rgba(212, 175, 119, 0.28); color: var(--ivory); box-shadow: var(--glow); }
+button:disabled:hover { box-shadow: none; }
+
+.fragment-star {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 4px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+.fragment-star.collected { background: var(--gold); box-shadow: var(--glow); }
+
+/* Loading screen */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  background: var(--navy);
+  animation: leave 0.8s 2s forwards;
+}
+.orb {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold), transparent 70%);
+  animation: pulse 2s infinite;
+}
+.bar { width: 16rem; height: 3px; background: var(--gold); box-shadow: var(--glow); transform-origin: left; animation: fill 2s both; }
+
+@keyframes pulse { 50% { transform: scale(1.2); } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes leave { to { opacity: 0; visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) { #loader { display: none; } }
+@media print { #loader { display: none; } }
+
+.celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1a2744, var(--navy) 70%);
+  animation: celebrate 4.5s ease both;
+}
+.celebrate h2 { text-shadow: var(--glow); }
+.celebrate p { color: var(--lavender); font: italic 500 1.3rem var(--heading-font); }
+.celebrate-line { width: 16rem; height: 2px; background: var(--gold); box-shadow: var(--glow); animation: fill 3s both; }
+
+@keyframes celebrate {
+  0% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrate, .celebrate-line, .celebrate .orb { animation: none; }
+}
